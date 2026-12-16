@@ -1,0 +1,7 @@
+node_modules/
+.env
+uploads/*
+!uploads/seed/
+dist/
+*.log
+.DS_Store

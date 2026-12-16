@@ -1,0 +1,46 @@
+{
+  "name": "ahsan-kebab",
+  "version": "1.0.0",
+  "description": "Ahsan Kebab — Telegram Mini App, bot va admin panel",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev:api": "nodemon --watch src src/index.js",
+    "dev": "concurrently -n api,miniapp,admin -c yellow,cyan,magenta \"npm run dev:api\" \"npm --prefix miniapp run dev\" \"npm --prefix admin run dev\"",
+    "setup": "npm install && npm --prefix miniapp install && npm --prefix admin install && npx prisma migrate deploy && npx prisma db seed",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usmoon07-blip/ahsan-kebab-bot-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usmoon07-blip/ahsan-kebab-bot-/issues"
+  },
+  "homepage": "https://github.com/usmoon07-blip/ahsan-kebab-bot-#readme",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "grammy": "^1.48.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "nodemon": "^3.1.14",
+    "prisma": "^6.19.3"
+  },
+  "private": true,
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

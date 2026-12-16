@@ -1,0 +1,32 @@
+require('dotenv').config({ quiet: true });
+
+const config = {
+  port: Number(process.env.PORT) || 3000,
+  databaseUrl: process.env.DATABASE_URL,
+  botToken: process.env.BOT_TOKEN || '',
+  webAppUrl: (process.env.WEBAPP_URL || '').replace(/\/+$/, ''),
+  adminPassword: process.env.ADMIN_PASSWORD || '',
+  jwtSecret: process.env.JWT_SECRET || 'change-this-secret',
+  timezone: process.env.TIMEZONE || 'Asia/Tashkent',
+  languages: ['uz', 'ru', 'en', 'ar'],
+  currencies: ['UZS', 'USD', 'SAR'],
+  categories: ['shashlik', 'kabob', 'set', 'garnir', 'ichimlik'],
+  orderStatuses: ['pending', 'accepted', 'delivering', 'delivered', 'cancelled'],
+  paymentMethods: ['cash', 'card'],
+  defaultSettings: {
+    usdRate: '12800',
+    sarRate: '3400',
+    deliveryFeeAmount: '10',
+    deliveryFeeCurrency: 'SAR',
+    cardNumber: '',
+    cardHolder: '',
+    restaurantPhone: '',
+  },
+};
+
+if (!config.databaseUrl) {
+  console.error('❌ .env faylida DATABASE_URL topilmadi');
+  process.exit(1);
+}
+
+module.exports = config;
