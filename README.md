@@ -39,6 +39,16 @@ Tillar: o'zbek, rus, ingliz, arab. Valyutalar: so'm, AQSH dollari, Saudiya riyal
 Mahsulot rasmlari: admin paneldan yuklangan rasmlar `uploads/` papkasida saqlanadi.
 `uploads/seed/` dagi rasmlar boshlang'ich menyu uchun chizilgan illyustratsiyalar — ularni admin panel orqali haqiqiy suratlar bilan almashtiring.
 
+## Bepul serverda (Vercel) — tavsiya etiladi
+
+1. https://vercel.com ga GitHub akkaunti bilan kiring.
+2. **Add New → Project** → `ahsan-kebab-bot-` repozitoriysini **Import** qiling.
+3. **Environment Variables** ga qo'shing: `DATABASE_URL`, `BOT_TOKEN`, `ADMIN_PASSWORD`, `JWT_SECRET`, `TIMEZONE`.
+4. **Deploy** ni bosing. Qolgan sozlamalar `vercel.json` da.
+
+Manzillar: Mini App — `https://<loyiha>.vercel.app/`, Admin Panel — `https://<loyiha>.vercel.app/admin/`.
+Bot birinchi so'rovda o'zi webhook orqali ulanadi.
+
 ## Bepul serverda (Render.com)
 
 Loyiha `render.yaml` orqali Render'ga joylanadi. Serverda bitta manzil ishlaydi:

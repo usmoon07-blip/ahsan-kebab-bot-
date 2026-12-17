@@ -14,7 +14,8 @@
     "db:studio": "prisma studio",
     "postinstall": "prisma generate",
     "build": "prisma generate && npm --prefix miniapp install --include=dev && npm --prefix miniapp run build && npm --prefix admin install --include=dev && npm --prefix admin run build",
-    "render-build": "npm install --include=dev && npm run build && prisma migrate deploy && prisma db seed"
+    "render-build": "npm install --include=dev && npm run build && prisma migrate deploy && prisma db seed",
+    "vercel-build": "npm run build && node scripts/assemble-public.js && prisma migrate deploy && prisma db seed"
   },
   "repository": {
     "type": "git",

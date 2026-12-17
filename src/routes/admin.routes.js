@@ -8,7 +8,7 @@ const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.web
 const upload = multer({
   // Rasmlar bazada saqlanadi — bepul serverlarda disk doimiy emas
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 4 * 1024 * 1024 }, // Vercel so'rov hajmi chegarasi 4.5 MB
   fileFilter: (req, file, cb) => cb(null, Boolean(ALLOWED[file.mimetype])),
 });
 

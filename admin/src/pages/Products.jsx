@@ -33,6 +33,21 @@ const toForm = (p) => ({
   upsellPrice: p.upsellPrice ?? '',
 });
 
+// Telefon suratlari katta bo'ladi — yuklashdan oldin 1200px gacha kichraytiramiz
+async function shrinkImage(file, max = 1200) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) return file;
+  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+  if (scale === 1 && file.size < 900 * 1024) return file;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.85));
+  return blob ? new File([blob], 'photo.jpg', { type: 'image/jpeg' }) : file;
+}
+
 const ERRORS = {
   name_required: "O'zbekcha nomini kiriting",
   price_required: 'Narxni kiriting',
@@ -55,10 +70,10 @@ function ProductForm({ initial, onClose, onSaved }) {
     setUploading(true);
     setError('');
     try {
-      const { url } = await api.upload(file);
+      const { url } = await api.upload(await shrinkImage(file));
       set('imageUrl', url);
     } catch {
-      setError('Rasm yuklanmadi. Faqat JPG, PNG yoki WEBP, 5 MB gacha.');
+      setError('Rasm yuklanmadi. Faqat JPG, PNG yoki WEBP formatdagi rasm.');
     } finally {
       setUploading(false);
     }

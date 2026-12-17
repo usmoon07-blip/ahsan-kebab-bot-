@@ -260,8 +260,8 @@ const adminController = {
       if (config.orderStatuses.includes(req.body.status)) data.status = req.body.status;
       if (typeof req.body.isPaid === 'boolean') data.isPaid = req.body.isPaid;
       const order = await Order.update(id, data);
-      if (data.status && data.status !== existing.status) notifyStatusChanged(order);
-      if (data.isPaid === true && !existing.isPaid) notifyPaid(order);
+      if (data.status && data.status !== existing.status) await notifyStatusChanged(order).catch(() => {});
+      if (data.isPaid === true && !existing.isPaid) await notifyPaid(order).catch(() => {});
       res.json(order);
     } catch (e) {
       next(e);

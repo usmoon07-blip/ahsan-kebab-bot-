@@ -134,7 +134,8 @@ const cartController = {
         comment,
       });
 
-      notifyOrderCreated(order);
+      // Serverless serverda javobdan oldin yuboriladi
+      await notifyOrderCreated(order).catch(() => {});
       const { user, ...plain } = order;
       res.status(201).json(plain);
     } catch (e) {

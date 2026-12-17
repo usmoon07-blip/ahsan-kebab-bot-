@@ -5,9 +5,14 @@ const config = {
   databaseUrl: process.env.DATABASE_URL,
   botToken: process.env.BOT_TOKEN || '',
   // Render serverda RENDER_EXTERNAL_URL avtomatik beriladi
-  webAppUrl: (process.env.WEBAPP_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, ''),
+  // Render va Vercel serverlarida manzil avtomatik aniqlanadi
+  webAppUrl: (
+    process.env.WEBAPP_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+  ).replace(/\/+$/, ''),
   // Serverda bot webhook orqali ishlaydi, kompyuterda — polling
-  useWebhook: process.env.USE_WEBHOOK === 'true' || Boolean(process.env.RENDER),
+  useWebhook: process.env.USE_WEBHOOK === 'true' || Boolean(process.env.RENDER) || Boolean(process.env.VERCEL),
   adminPassword: process.env.ADMIN_PASSWORD || '',
   jwtSecret: process.env.JWT_SECRET || 'change-this-secret',
   timezone: process.env.TIMEZONE || 'Asia/Tashkent',
