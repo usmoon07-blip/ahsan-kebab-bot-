@@ -65,3 +65,10 @@ model Setting {
   key   String @id
   value String
 }
+
+model Image {
+  id        String   @id @default(cuid())
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+}

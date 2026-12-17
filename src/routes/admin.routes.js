@@ -1,6 +1,4 @@
 const { Router } = require('express');
-const crypto = require('crypto');
-const path = require('path');
 const multer = require('multer');
 const admin = require('../controllers/adminController');
 const { adminAuth } = require('../middlewares/auth.middleware');
@@ -8,10 +6,8 @@ const { adminAuth } = require('../middlewares/auth.middleware');
 const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
 
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: path.join(__dirname, '..', '..', 'uploads'),
-    filename: (req, file, cb) => cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ALLOWED[file.mimetype]}`),
-  }),
+  // Rasmlar bazada saqlanadi — bepul serverlarda disk doimiy emas
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => cb(null, Boolean(ALLOWED[file.mimetype])),
 });

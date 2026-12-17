@@ -25,7 +25,7 @@ export default function Login({ onLogin }) {
   return (
     <div className="login">
       <form className="login-card" onSubmit={submit}>
-        <img src="/logo.svg" alt="" width="72" height="72" />
+        <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width="72" height="72" />
         <div className="login-brand">AHSAN <span>KEBAB</span></div>
         <div className="login-tag">ADMIN PANEL</div>
         <label className="login-field">

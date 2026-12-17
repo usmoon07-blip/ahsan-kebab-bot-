@@ -12,7 +12,9 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "build": "prisma generate && npm --prefix miniapp install --include=dev && npm --prefix miniapp run build && npm --prefix admin install --include=dev && npm --prefix admin run build",
+    "render-build": "npm install --include=dev && npm run build && prisma migrate deploy && prisma db seed"
   },
   "repository": {
     "type": "git",

@@ -4,7 +4,10 @@ const config = {
   port: Number(process.env.PORT) || 3000,
   databaseUrl: process.env.DATABASE_URL,
   botToken: process.env.BOT_TOKEN || '',
-  webAppUrl: (process.env.WEBAPP_URL || '').replace(/\/+$/, ''),
+  // Render serverda RENDER_EXTERNAL_URL avtomatik beriladi
+  webAppUrl: (process.env.WEBAPP_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, ''),
+  // Serverda bot webhook orqali ishlaydi, kompyuterda — polling
+  useWebhook: process.env.USE_WEBHOOK === 'true' || Boolean(process.env.RENDER),
   adminPassword: process.env.ADMIN_PASSWORD || '',
   jwtSecret: process.env.JWT_SECRET || 'change-this-secret',
   timezone: process.env.TIMEZONE || 'Asia/Tashkent',

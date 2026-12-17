@@ -3,6 +3,7 @@ const Product = require('../models/Product');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const Setting = require('../models/Setting');
+const Image = require('../models/Image');
 const { notifyOrderCreated } = require('./botController');
 
 const PHONE_RE = /^\+?[0-9\s\-()]{7,20}$/;
@@ -14,6 +15,18 @@ const cartController = {
       res.json({ ...s, categories: config.categories });
     } catch (e) {
       next(e);
+    }
+  },
+
+  async image(req, res, next) {
+    try {
+      const img = await Image.findById(String(req.params.id));
+      if (!img) return res.status(404).end();
+      res.set('Content-Type', img.mime);
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.send(Buffer.from(img.data));
+    } catch (e) {
+      return next(e);
     }
   },
 

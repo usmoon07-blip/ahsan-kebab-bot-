@@ -1,16 +1,13 @@
 const crypto = require('crypto');
-const fs = require('fs');
-const path = require('path');
 const config = require('../config/default');
 const Product = require('../models/Product');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const Setting = require('../models/Setting');
+const Image = require('../models/Image');
 const { signAdminToken } = require('../middlewares/auth.middleware');
 const { notifyStatusChanged, notifyPaid } = require('./botController');
 const { localParts, dateKeyDaysAgo } = require('../utils/time');
-
-const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads');
 
 function safeEqual(a, b) {
   const ha = crypto.createHash('sha256').update(String(a)).digest();
@@ -315,18 +312,21 @@ const adminController = {
       const p = await Product.findById(id);
       if (!p) return res.status(404).json({ error: 'not_found' });
       await Product.remove(id);
-      if (p.imageUrl.startsWith('/uploads/') && !p.imageUrl.startsWith('/uploads/seed/')) {
-        fs.promises.unlink(path.join(UPLOAD_DIR, path.basename(p.imageUrl))).catch(() => {});
-      }
+      if (p.imageUrl.startsWith('/api/images/')) await Image.remove(p.imageUrl.split('/').pop());
       res.json({ ok: true });
     } catch (e) {
       next(e);
     }
   },
 
-  upload(req, res) {
-    if (!req.file) return res.status(400).json({ error: 'no_file' });
-    return res.status(201).json({ url: `/uploads/${req.file.filename}` });
+  async upload(req, res, next) {
+    try {
+      if (!req.file) return res.status(400).json({ error: 'no_file' });
+      const img = await Image.create(req.file.mimetype, req.file.buffer);
+      return res.status(201).json({ url: `/api/images/${img.id}` });
+    } catch (e) {
+      return next(e);
+    }
   },
 
   // ---------- Mijozlar ----------

@@ -6,6 +6,7 @@ const router = Router();
 
 router.get('/config', cart.config);
 router.get('/products', cart.products);
+router.get('/images/:id', cart.image);
 router.get('/me', telegramAuth, cart.me);
 router.patch('/me', telegramAuth, cart.updateMe);
 router.get('/orders', telegramAuth, cart.myOrders);

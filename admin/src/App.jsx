@@ -45,7 +45,7 @@ export default function App() {
     <div className="layout">
       <aside className="sidebar">
         <div className="side-brand">
-          <img src="/logo.svg" alt="" width="40" height="40" />
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width="40" height="40" />
           <div>
             <div className="brand-name">AHSAN <span>KEBAB</span></div>
             <div className="brand-tag">ADMIN PANEL</div>
